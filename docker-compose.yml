@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: arogya-cafe
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: arogya_cafe
+      POSTGRES_USER: arogya
+      POSTGRES_PASSWORD: arogya
+    ports:
+      - "5434:5432"
+    volumes:
+      - arogya_cafe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arogya -d arogya_cafe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  arogya_cafe_pgdata:
